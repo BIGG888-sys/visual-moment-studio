@@ -25,7 +25,7 @@ const STAGES = [
 ];
 
 export function FuelNetworkViz() {
-  const [selected, setSelected] = useState(STAGES[0].id);
+  const [selected, setSelected] = useState(STAGES[0]!.id);
   const reduced = usePrefersReducedMotion();
   const [t, setT] = useState(0);
   const raf = useRef(0);

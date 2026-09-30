@@ -137,7 +137,7 @@ function FirefightingPage() {
         </div>
 
         <ExplanationPanel
-          stageInfo={STAGES[machine.stage]}
+          stageInfo={STAGES[machine.stage]!}
           stageIndex={machine.stage}
           part={part ? PARTS[part] : null}
           onClearPart={() => setPart(null)}

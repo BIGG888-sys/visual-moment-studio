@@ -167,20 +167,22 @@ export function pointOnPolyline(points: Array<[number, number]>, t: number): [nu
   const segs: number[] = [];
   let total = 0;
   for (let i = 1; i < points.length; i++) {
-    const d = Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
+    const a = points[i - 1] as [number, number];
+    const b = points[i] as [number, number];
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
     segs.push(d);
     total += d;
   }
   let target = Math.max(0, Math.min(1, t)) * total;
   for (let i = 0; i < segs.length; i++) {
-    if (target <= segs[i] || i === segs.length - 1) {
-      const f = segs[i] === 0 ? 0 : target / segs[i];
-      return [
-        lerp(points[i][0], points[i + 1][0], f),
-        lerp(points[i][1], points[i + 1][1], f),
-      ];
+    const len = segs[i] as number;
+    const a = points[i] as [number, number];
+    const b = points[i + 1] as [number, number];
+    if (target <= len || i === segs.length - 1) {
+      const f = len === 0 ? 0 : target / len;
+      return [lerp(a[0], b[0], f), lerp(a[1], b[1], f)];
     }
-    target -= segs[i];
+    target -= len;
   }
-  return points[points.length - 1];
+  return points[points.length - 1] as [number, number];
 }
