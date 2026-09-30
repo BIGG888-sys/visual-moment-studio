@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArrestingRouteImport } from './routes/arresting'
+import { Route as FirefightingRouteImport } from './routes/firefighting'
+import { Route as OtherSystemsRouteImport } from './routes/other-systems'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArrestingRoute = ArrestingRouteImport.update({
+  id: '/arresting',
+  path: '/arresting',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FirefightingRoute = FirefightingRouteImport.update({
+  id: '/firefighting',
+  path: '/firefighting',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OtherSystemsRoute = OtherSystemsRouteImport.update({
+  id: '/other-systems',
+  path: '/other-systems',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/arresting': typeof ArrestingRoute
+  '/firefighting': typeof FirefightingRoute
+  '/other-systems': typeof OtherSystemsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/arresting': typeof ArrestingRoute
+  '/firefighting': typeof FirefightingRoute
+  '/other-systems': typeof OtherSystemsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/arresting': typeof ArrestingRoute
+  '/firefighting': typeof FirefightingRoute
+  '/other-systems': typeof OtherSystemsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/arresting' | '/firefighting' | '/other-systems'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/arresting' | '/firefighting' | '/other-systems'
+  id: '__root__' | '/' | '/arresting' | '/firefighting' | '/other-systems'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArrestingRoute: typeof ArrestingRoute
+  FirefightingRoute: typeof FirefightingRoute
+  OtherSystemsRoute: typeof OtherSystemsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/arresting': {
+      id: '/arresting'
+      path: '/arresting'
+      fullPath: '/arresting'
+      preLoaderRoute: typeof ArrestingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/firefighting': {
+      id: '/firefighting'
+      path: '/firefighting'
+      fullPath: '/firefighting'
+      preLoaderRoute: typeof FirefightingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/other-systems': {
+      id: '/other-systems'
+      path: '/other-systems'
+      fullPath: '/other-systems'
+      preLoaderRoute: typeof OtherSystemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArrestingRoute: ArrestingRoute,
+  FirefightingRoute: FirefightingRoute,
+  OtherSystemsRoute: OtherSystemsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
