@@ -19,7 +19,7 @@ export const Route = createFileRoute("/other-systems")({
       },
     ],
   }),
-  component: OtherSystems;
+  component: OtherSystems,
 });
 
 function OtherSystems() {
