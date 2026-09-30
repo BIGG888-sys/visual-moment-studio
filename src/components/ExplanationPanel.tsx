@@ -13,7 +13,7 @@ export type PartInfo = {
 type Props = {
   stageInfo: StageInfo;
   stageIndex: number;
-  part?: PartInfo | null;
+  part?: PartInfo | null | undefined;
   onClearPart?: () => void;
   chain: string[];
   footnote?: string;
