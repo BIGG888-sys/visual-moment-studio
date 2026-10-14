@@ -10,15 +10,20 @@ export function VizFrame({
   caption?: string;
 }) {
   return (
-    <figure className="panel grid-deck overflow-hidden">
-      <div className="flex items-center justify-between border-b border-border bg-card/60 px-4 py-2">
+    <figure className="panel overflow-hidden bg-background">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-card px-3 py-2">
         <p className="label-caps">{title}</p>
         <span className="label-caps text-hydraulic-dim">Fictional training diagram</span>
       </div>
-      <div className="p-2 sm:p-4">{children}</div>
+      <div className="p-2 sm:p-3">
+        <div className="overflow-x-auto [&>svg]:min-w-[640px]">{children}</div>
+      </div>
       {caption ? (
         <figcaption className="border-t border-border px-4 py-2 text-xs text-muted-foreground">
           {caption}
+          <span className="mt-1 block sm:hidden">
+            Scroll wide diagrams horizontally to see all equipment.
+          </span>
         </figcaption>
       ) : null}
     </figure>

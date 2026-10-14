@@ -93,12 +93,11 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    background-image:
-      radial-gradient(
-        ellipse 80% 60% at 50% -10%,
-        color-mix(in oklab, var(--hydraulic) 12%, transparent),
-        transparent
-      );
+    background-image: radial-gradient(
+      ellipse 80% 60% at 50% -10%,
+      color-mix(in oklab, var(--hydraulic) 12%, transparent),
+      transparent
+    );
     background-attachment: fixed;
   }
 
@@ -108,13 +107,6 @@
     font-family: var(--font-display);
     letter-spacing: -0.01em;
   }
-}
-
-@utility grid-deck {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--border) 60%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--border) 60%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px;
 }
 
 @utility panel {
@@ -129,6 +121,14 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-muted-foreground);
+}
+
+@utility sim-control {
+  @apply rounded-md border border-border bg-secondary px-4 py-2 text-sm font-semibold text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-50;
+}
+
+@utility sim-control-primary {
+  @apply sim-control border-primary bg-primary text-primary-foreground hover:bg-primary/85;
 }
 
 @media (prefers-reduced-motion: reduce) {

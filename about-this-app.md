@@ -11,7 +11,7 @@ Four views across four routes:
 
 | Route | View |
 | --- | --- |
-| `/` | Home dashboard — two large cards (arresting, firefighting) + two small (fuel, doors) |
+| `/` | Compact capability picker — four direct simulation links |
 | `/arresting` | Aircraft Arresting System — 5-stage animated simulation |
 | `/firefighting` | Firefighting Water System — 5-stage animated simulation |
 | `/other-systems` | Interactive conceptual Jet Fuel Network + introductory Hydraulic Doors |
@@ -23,8 +23,8 @@ Four views across four routes:
    emergency procedures. All diagram labels use "FICTIONAL …" / "GENERIC …"
    wording, and the footer carries a fiction disclaimer. Keep it that way.
 2. **Not an LMS.** No login, onboarding, progress tracking, scoring, badges,
-   leaderboards, or tutorials. The knowledge checks are explicitly unscored and
-   unrecorded — do not add persistence or grading to them.
+   leaderboards, tutorials, quizzes or assessments. Keep the interface focused on
+   simulations and engineering explanations.
 3. **No backend.** No database, no server functions, no external API
    integrations, no env vars or secrets. Do not add any without an explicit
    product decision.
@@ -68,8 +68,6 @@ the route's `STAGES` / explanation constants.
 - `SimControls.tsx` — Start/Pause/Reset buttons + clickable stage list.
 - `ExplanationPanel.tsx` — stage name, "What is happening?", "Why does it
   matter?", concept chain, and clickable component detail.
-- `KnowledgeCheck.tsx` — two-question unscored check with correct/wrong
-  feedback.
 - `VizFrame.tsx` — figure wrapper with title, caption, and the "Fictional
   training diagram" header; exports `Hotspot` (keyboard-accessible SVG group).
 
@@ -122,7 +120,7 @@ green = fuel**. Never hardcode color utilities (`text-white`, `bg-[#…]`) in
 components — use tokens so theming stays consistent. Fonts (loaded via `<link>`
 in `__root.tsx`, never `@import`ed in CSS): **Space Grotesk** (display),
 **IBM Plex Sans** (body), **IBM Plex Mono** (technical labels). Custom
-utilities: `grid-deck`, `panel`, `label-caps`. `prefers-reduced-motion` must be
+utilities: `panel`, `label-caps`, `sim-control`, `sim-control-primary`. `prefers-reduced-motion` must be
 respected everywhere.
 
 ## Development workflow
@@ -167,3 +165,17 @@ https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104505/f-16-fighting-fal
 The geometry is an approximation, not dimensionally verified CAD. Aircraft,
 landing gear, hook contact, cable payout and hydraulic piston derive from the
 same stage state. Existing controls and other simulations are preserved.
+
+## Simulator-focused interface
+
+Assessments and their question/answer state are removed. Simulation phase
+selectors indicate only the active physical phase, never learned or completed
+steps. Physical readings (including door opening position) remain visible.
+The simulator takes the wider column; compact contextual explanations and an
+optional engineering-principles disclosure sit beside it or below on mobile.
+Navigation and equal-size home links open all four capabilities directly; fuel
+and doors use anchors on the existing other-systems route. Shared control
+utilities and the visualization frame keep typography, spacing and surfaces
+consistent. No new routes or simulation-engine changes were introduced.
+Wide diagrams scroll horizontally on small screens rather than shrinking
+instrument and equipment labels below readable sizes.

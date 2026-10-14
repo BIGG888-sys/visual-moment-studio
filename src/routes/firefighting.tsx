@@ -1,10 +1,9 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useStageMachine } from "@/hooks/useStageMachine";
 import { FirefightingViz } from "@/components/viz/FirefightingViz";
 import { ExplanationPanel, type PartInfo, type StageInfo } from "@/components/ExplanationPanel";
 import { SimControls } from "@/components/SimControls";
-import { KnowledgeCheck, type Question } from "@/components/KnowledgeCheck";
 import { VizFrame } from "@/components/VizFrame";
 
 export const Route = createFileRoute("/firefighting")({
@@ -19,7 +18,8 @@ export const Route = createFileRoute("/firefighting")({
       { property: "og:title", content: "Firefighting Water System — Hydromechanical Visualizer" },
       {
         property: "og:description",
-        content: "Reservoir, pump, pipeline and discharge outlet shown as a five-stage conceptual animation.",
+        content:
+          "Reservoir, pump, pipeline and discharge outlet shown as a five-stage conceptual animation.",
       },
     ],
   }),
@@ -77,26 +77,6 @@ const PARTS: Record<string, PartInfo> = {
   },
 };
 
-const QUESTIONS: Question[] = [
-  {
-    prompt: "What does the pump actually add to the water?",
-    options: ["Volume", "Energy (pressure and flow)", "Temperature"],
-    answer: 1,
-    explanation: "A pump adds energy. That energy becomes pressure and flow, which is what moves water along the pipe.",
-  },
-  {
-    prompt: "How does this differ from hydraulic actuation?",
-    options: [
-      "Here water is transported; in actuation fluid transmits force to move a part",
-      "There is no difference",
-      "Actuation always uses water",
-    ],
-    answer: 0,
-    explanation:
-      "Water distribution delivers a fluid somewhere. Hydraulic actuation uses confined fluid to transmit force and produce movement.",
-  },
-];
-
 const CHAIN = [
   "Stored water",
   "Pump adds energy",
@@ -110,19 +90,16 @@ function FirefightingPage() {
   const [part, setPart] = useState<string | null>(null);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       <div>
-        <Link to="/" className="font-mono text-xs text-primary hover:underline">
-          ← Home
-        </Link>
-        <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Firefighting water system</h1>
-        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+        <h1 className="text-xl font-semibold sm:text-2xl">Firefighting water system</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           A fictional facility and simplified water-supply network, shown as a conceptual animation.
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-        <div className="space-y-5">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <div className="min-w-0 space-y-3">
           <VizFrame
             title="Side view — water supply network"
             caption="Tap the reservoir, pump, pipeline or outlet to read what each one does."
@@ -138,15 +115,12 @@ function FirefightingPage() {
 
         <ExplanationPanel
           stageInfo={STAGES[machine.stage]!}
-          stageIndex={machine.stage}
           part={part ? PARTS[part] : null}
           onClearPart={() => setPart(null)}
           chain={CHAIN}
           footnote="This is a conceptual animation, not a representation of an actual emergency operating sequence. No real pressures, flow rates, response times or equipment capacities are shown."
         />
       </div>
-
-      <KnowledgeCheck questions={QUESTIONS} />
     </div>
   );
 }

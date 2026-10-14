@@ -159,15 +159,14 @@ export function FuelNetworkViz() {
         : "Pump running · open path, steady transfer";
   const stroke = (part: Part) => (selected === part ? "var(--color-fuel)" : "var(--color-metal)");
   const choose = (part: Part) => () => setSelected(part);
-  const controlClass =
-    "rounded-md border border-border bg-secondary px-4 py-2 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  const controlClass = "sim-control";
 
   return (
     <div className="space-y-4" data-fuel-simulation>
       <div className="flex flex-wrap gap-2" aria-label="Fuel simulation controls">
         <button
           type="button"
-          className={controlClass}
+          className="sim-control-primary"
           onClick={pumpOn ? machine.toggle : machine.start}
           aria-pressed={pumpOn}
         >

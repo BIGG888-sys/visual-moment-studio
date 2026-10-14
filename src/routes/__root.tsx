@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -13,10 +14,11 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 const NAV = [
-  { to: "/", label: "Home" },
-  { to: "/arresting", label: "Aircraft arresting" },
-  { to: "/firefighting", label: "Firefighting" },
-  { to: "/other-systems", label: "Other systems" },
+  { to: "/", hash: "", label: "Simulations" },
+  { to: "/arresting", hash: "", label: "Aircraft arresting" },
+  { to: "/firefighting", hash: "", label: "Firefighting" },
+  { to: "/other-systems", hash: "fuel", label: "Jet fuel" },
+  { to: "/other-systems", hash: "doors", label: "Hydraulic doors" },
 ] as const;
 
 function NotFoundComponent() {
@@ -41,7 +43,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -129,7 +131,7 @@ function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3 sm:flex sm:justify-between">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-2 lg:flex lg:justify-between">
         <Link to="/" className="flex min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-primary/50 bg-primary/10 font-mono text-xs font-semibold text-primary">
             HM
@@ -138,17 +140,17 @@ function SiteHeader() {
             <span className="block truncate font-display text-sm font-semibold tracking-tight">
               Hydromechanical Visualizer
             </span>
-            <span className="label-caps block">Airbase engineering training</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 sm:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {NAV.map((item) => (
             <Link
-              key={item.to}
+              key={item.label}
               to={item.to}
-              activeOptions={{ exact: item.to === "/" }}
-              className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              hash={item.hash}
+              activeOptions={{ exact: true, includeHash: true }}
+              className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
               activeProps={{ className: "bg-primary/15 text-foreground" }}
             >
               {item.label}
@@ -161,19 +163,20 @@ function SiteHeader() {
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-label="Toggle navigation menu"
-          className="rounded-md border border-border px-3 py-2 text-sm sm:hidden"
+          className="sim-control lg:hidden"
         >
           Menu
         </button>
       </div>
 
       {open ? (
-        <nav className="border-t border-border px-4 py-2 sm:hidden" aria-label="Main">
+        <nav className="border-t border-border px-4 py-2 lg:hidden" aria-label="Main">
           {NAV.map((item) => (
             <Link
-              key={item.to}
+              key={item.label}
               to={item.to}
-              activeOptions={{ exact: item.to === "/" }}
+              hash={item.hash}
+              activeOptions={{ exact: true, includeHash: true }}
               onClick={() => setOpen(false)}
               className="block rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
               activeProps={{ className: "bg-primary/15 text-foreground" }}
@@ -194,13 +197,13 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:py-10">
+        <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-4">
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
         </main>
         <footer className="border-t border-border px-4 py-5 text-center text-xs text-muted-foreground">
-          Supplementary visualization aid. All installations, diagrams and scenarios are fictional and
-          educational — no real layouts, equipment configurations or operating parameters.
+          Supplementary visualization aid. All installations, diagrams and scenarios are fictional
+          and educational — no real layouts, equipment configurations or operating parameters.
         </footer>
       </div>
     </QueryClientProvider>

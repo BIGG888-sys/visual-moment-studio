@@ -12,28 +12,20 @@ export type PartInfo = {
 
 type Props = {
   stageInfo: StageInfo;
-  stageIndex: number;
   part?: PartInfo | null | undefined;
   onClearPart?: () => void;
   chain: string[];
   footnote?: string;
 };
 
-export function ExplanationPanel({
-  stageInfo,
-  stageIndex,
-  part,
-  onClearPart,
-  chain,
-  footnote,
-}: Props) {
+export function ExplanationPanel({ stageInfo, part, onClearPart, chain, footnote }: Props) {
   return (
-    <div className="space-y-4">
+    <aside className="space-y-3" aria-label="Engineering explanation">
       <div className="panel p-4">
-        <p className="label-caps">Stage {stageIndex + 1}</p>
-        <h2 className="mt-1 text-lg font-semibold text-foreground">{stageInfo.name}</h2>
+        <p className="label-caps">Current simulation phase</p>
+        <h2 className="mt-1 text-base font-semibold text-foreground">{stageInfo.name}</h2>
 
-        <div className="mt-4 space-y-3 text-sm leading-relaxed">
+        <div className="mt-3 space-y-3 text-sm leading-relaxed">
           <div>
             <p className="label-caps text-hydraulic">What is happening?</p>
             <p className="mt-1 text-foreground/90">{stageInfo.what}</p>
@@ -45,20 +37,6 @@ export function ExplanationPanel({
         </div>
       </div>
 
-      <div className="panel p-4">
-        <p className="label-caps">Concept chain</p>
-        <ol className="mt-2 space-y-1.5">
-          {chain.map((step, i) => (
-            <li key={step} className="flex items-start gap-2 text-sm">
-              <span className="mt-0.5 font-mono text-[11px] text-hydraulic">
-                {i === chain.length - 1 ? "→" : "→"}
-              </span>
-              <span className="text-foreground/85">{step}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-
       <div className="panel p-4" aria-live="polite">
         <div className="flex items-start justify-between gap-3">
           <p className="label-caps">Component detail</p>
@@ -66,7 +44,7 @@ export function ExplanationPanel({
             <button
               type="button"
               onClick={onClearPart}
-              className="text-xs text-muted-foreground underline hover:text-foreground"
+              className="rounded px-1 text-xs text-muted-foreground underline hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
             >
               Clear
             </button>
@@ -84,7 +62,25 @@ export function ExplanationPanel({
         )}
       </div>
 
-      {footnote ? <p className="text-xs leading-relaxed text-muted-foreground">{footnote}</p> : null}
-    </div>
+      <details className="panel p-3">
+        <summary className="cursor-pointer text-sm font-medium focus-visible:outline-2 focus-visible:outline-ring">
+          Engineering principles
+        </summary>
+        <ol className="mt-2 space-y-1.5">
+          {chain.map((step) => (
+            <li key={step} className="text-sm text-foreground/85">
+              <span className="mr-2 text-hydraulic" aria-hidden="true">
+                →
+              </span>
+              {step}
+            </li>
+          ))}
+        </ol>
+      </details>
+
+      {footnote ? (
+        <p className="text-xs leading-relaxed text-muted-foreground">{footnote}</p>
+      ) : null}
+    </aside>
   );
 }

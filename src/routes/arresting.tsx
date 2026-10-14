@@ -1,10 +1,9 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useStageMachine } from "@/hooks/useStageMachine";
 import { ArrestingViz } from "@/components/viz/ArrestingViz";
 import { ExplanationPanel, type PartInfo, type StageInfo } from "@/components/ExplanationPanel";
 import { SimControls } from "@/components/SimControls";
-import { KnowledgeCheck, type Question } from "@/components/KnowledgeCheck";
 import { VizFrame } from "@/components/VizFrame";
 
 export const Route = createFileRoute("/arresting")({
@@ -73,27 +72,6 @@ const PARTS: Record<string, PartInfo> = {
   },
 };
 
-const QUESTIONS: Question[] = [
-  {
-    prompt: "Where does the aircraft's kinetic energy mainly end up?",
-    options: ["Stored in the cable", "Converted to heat in the fluid", "Returned to the aircraft"],
-    answer: 1,
-    explanation:
-      "Forcing fluid through a restriction dissipates energy as heat — that is why the absorber gets hot.",
-  },
-  {
-    prompt: "Why is a progressive force better than an abrupt stop?",
-    options: [
-      "It uses less fluid",
-      "It limits peak loads on the airframe",
-      "It shortens the cable",
-    ],
-    answer: 1,
-    explanation:
-      "Spreading the same energy over more time and distance lowers the peak force on the structure.",
-  },
-];
-
 const CHAIN = [
   "Aircraft motion",
   "Cable force",
@@ -107,20 +85,17 @@ function ArrestingPage() {
   const [part, setPart] = useState<string | null>(null);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       <div>
-        <Link to="/" className="font-mono text-xs text-primary hover:underline">
-          ← Home
-        </Link>
-        <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Aircraft arresting system</h1>
-        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+        <h1 className="text-xl font-semibold sm:text-2xl">Aircraft arresting system</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           A simplified, fictional illustration of how hydraulic energy absorption slows a landing
           aircraft.
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-        <div className="space-y-5">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <div className="min-w-0 space-y-3">
           <VizFrame
             title="Three-quarter view — arresting sequence"
             caption="Tap the aircraft, cable or absorber to read what each one does."
@@ -136,15 +111,12 @@ function ArrestingPage() {
 
         <ExplanationPanel
           stageInfo={STAGES[machine.stage]!}
-          stageIndex={machine.stage}
           part={part ? PARTS[part] : null}
           onClearPart={() => setPart(null)}
           chain={CHAIN}
           footnote="No real speeds, stopping distances, pressures, forces or operating parameters are shown. Reduced-motion settings are respected: stages step through as still frames."
         />
       </div>
-
-      <KnowledgeCheck questions={QUESTIONS} />
     </div>
   );
 }
