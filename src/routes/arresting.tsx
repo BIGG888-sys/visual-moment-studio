@@ -97,6 +97,7 @@ function ArrestingPage() {
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="min-w-0 space-y-3">
           <VizFrame
+            controls={<SimControls machine={machine} stageNames={STAGES.map((s) => s.name)} />}
             title="Three-quarter view — arresting sequence"
             caption="Click the arresting equipment to reveal its mechanism; click it again to restore the housing. Aircraft and cable explanations remain selectable."
           >
@@ -106,7 +107,6 @@ function ArrestingPage() {
               onSelect={(id) => setPart((p) => (p === id ? null : id))}
             />
           </VizFrame>
-          <SimControls machine={machine} stageNames={STAGES.map((s) => s.name)} />
         </div>
 
         <ExplanationPanel

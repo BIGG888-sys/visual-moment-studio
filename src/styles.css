@@ -139,3 +139,54 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+.viz-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  background: var(--color-background);
+}
+.viz-expanded .viz-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.viz-expanded .viz-content svg {
+  min-width: 0 !important;
+  width: 100%;
+  height: min(60dvh, 600px);
+}
+.viz-expanded .viz-caption {
+  display: none;
+}
+.viz-expanded .viz-controls {
+  flex-shrink: 0;
+}
+.viz-expanded .viz-controls ol {
+  display: flex;
+  flex-wrap: wrap;
+}
+.viz-expanded .viz-controls li {
+  flex: 1;
+  min-width: 90px;
+}
+.viz-expanded .viz-controls .label-caps {
+  display: none;
+}
+.viz-expanded .viz-controls > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.viz-expanded .viz-controls > div > div:last-child {
+  flex: 1;
+}

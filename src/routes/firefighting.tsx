@@ -101,6 +101,7 @@ function FirefightingPage() {
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="min-w-0 space-y-3">
           <VizFrame
+            controls={<SimControls machine={machine} stageNames={STAGES.map((s) => s.name)} />}
             title="Side view — water supply network"
             caption="Tap the reservoir, pump, pipeline or outlet to read what each one does."
           >
@@ -110,7 +111,6 @@ function FirefightingPage() {
               onSelect={(id) => setPart((p) => (p === id ? null : id))}
             />
           </VizFrame>
-          <SimControls machine={machine} stageNames={STAGES.map((s) => s.name)} />
         </div>
 
         <ExplanationPanel

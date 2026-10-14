@@ -180,6 +180,17 @@ consistent. No new routes or simulation-engine changes were introduced.
 Wide diagrams scroll horizontally on small screens rather than shrinking
 instrument and equipment labels below readable sizes.
 
+Phone landscape mode: VizFrame uses useSimulationFullscreen to expand the
+visible simulation to a viewport overlay on coarse-pointer devices in landscape
+(viewport height at most 600px). Portrait restores the page. A tap on Fullscreen
+requests native browser fullscreen where allowed; unsupported or rejected
+requests retain the overlay. Exit and Escape restore page scrolling and focus.
+On the combined fuel/doors route only the visible frame (or initial hash target)
+expands. Arresting and firefighting playback controls are inside their frame so
+they remain accessible in native fullscreen. No simulation state is remounted
+or reset by changing view mode. Native fullscreen requires browser permission
+and user activation; rotation alone does not guarantee hiding browser chrome.
+
 ## Conceptual arresting mechanism
 
 ArrestingEquipment.tsx adds an in-place external/cutaway toggle to the existing
