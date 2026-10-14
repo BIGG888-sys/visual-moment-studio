@@ -28,8 +28,9 @@ Four views across four routes:
 3. **No backend.** No database, no server functions, no external API
    integrations, no env vars or secrets. Do not add any without an explicit
    product decision.
-4. **No 3D, no heavy libraries.** Visualizations are hand-written SVG animated
-   via React state. Keep it that way.
+4. **No heavy rendering libraries.** Visualizations remain hand-written SVG animated
+   via React state. The arresting aircraft uses an original shaded 3D mesh projected
+   into SVG, with no WebGL dependency or external model downloads.
 
 ## Tech stack
 
@@ -138,3 +139,15 @@ bun run format   # prettier
   ground band (the pipeline runs through the building region) — worth fixing.
 - Extending a simulation = add a duration + stage visuals + explanation content
   (see "Animation architecture" above).
+
+## F-16 arresting visualization
+
+The arresting scene uses F16Aircraft.tsx: an original procedural 3D mesh with
+rounded fuselage, bubble canopy, ventral intake, swept trapezoidal wings, one
+vertical tail, stabilators and single exhaust. A fixed elevated three-quarter
+projection and precomputed face shading preserve the SVG/SSR architecture.
+General proportions reference the USAF F-16 fact sheet:
+https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104505/f-16-fighting-falcon/
+The geometry is an approximation, not dimensionally verified CAD. Aircraft,
+landing gear, hook contact, cable payout and hydraulic piston derive from the
+same stage state. Existing controls and other simulations are preserved.

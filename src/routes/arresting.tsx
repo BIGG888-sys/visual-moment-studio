@@ -19,7 +19,8 @@ export const Route = createFileRoute("/arresting")({
       { property: "og:title", content: "Aircraft Arresting System — Hydromechanical Visualizer" },
       {
         property: "og:description",
-        content: "See how cable force becomes hydraulic energy absorption and controlled deceleration.",
+        content:
+          "See how cable force becomes hydraulic energy absorption and controlled deceleration.",
       },
     ],
   }),
@@ -57,8 +58,8 @@ const STAGES: StageInfo[] = [
 const PARTS: Record<string, PartInfo> = {
   aircraft: {
     id: "aircraft",
-    name: "Generic aircraft",
-    text: "The moving mass. Its kinetic energy depends on mass and speed, and it is the energy the system must absorb.",
+    name: "F-16 Fighting Falcon",
+    text: "An original 3D approximation of the single-engine F-16, with a bubble canopy, swept wings and chin intake; not a dimensionally validated model. The moving mass. Its kinetic energy depends on mass and speed, and it is the energy the system must absorb.",
   },
   cable: {
     id: "cable",
@@ -77,13 +78,19 @@ const QUESTIONS: Question[] = [
     prompt: "Where does the aircraft's kinetic energy mainly end up?",
     options: ["Stored in the cable", "Converted to heat in the fluid", "Returned to the aircraft"],
     answer: 1,
-    explanation: "Forcing fluid through a restriction dissipates energy as heat — that is why the absorber gets hot.",
+    explanation:
+      "Forcing fluid through a restriction dissipates energy as heat — that is why the absorber gets hot.",
   },
   {
     prompt: "Why is a progressive force better than an abrupt stop?",
-    options: ["It uses less fluid", "It limits peak loads on the airframe", "It shortens the cable"],
+    options: [
+      "It uses less fluid",
+      "It limits peak loads on the airframe",
+      "It shortens the cable",
+    ],
     answer: 1,
-    explanation: "Spreading the same energy over more time and distance lowers the peak force on the structure.",
+    explanation:
+      "Spreading the same energy over more time and distance lowers the peak force on the structure.",
   },
 ];
 
@@ -107,14 +114,15 @@ function ArrestingPage() {
         </Link>
         <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Aircraft arresting system</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          A simplified, fictional illustration of how hydraulic energy absorption slows a landing aircraft.
+          A simplified, fictional illustration of how hydraulic energy absorption slows a landing
+          aircraft.
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <div className="space-y-5">
           <VizFrame
-            title="Side view — arresting sequence"
+            title="Three-quarter view — arresting sequence"
             caption="Tap the aircraft, cable or absorber to read what each one does."
           >
             <ArrestingViz
