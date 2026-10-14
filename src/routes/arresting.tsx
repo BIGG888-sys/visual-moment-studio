@@ -44,12 +44,12 @@ const STAGES: StageInfo[] = [
   },
   {
     name: "Hydraulic energy absorption",
-    what: "Cable tension drives a piston into a fluid-filled cylinder. Fluid is forced through a restriction.",
-    why: "Pushing fluid through a restriction converts motion into heat — that is how the energy is removed, not just redirected.",
+    what: "Cable payout turns a reel and its connected hydraulic-brake rotor. Fluid resists the rotor inside a fixed housing.",
+    why: "The rotor transfers mechanical work into the fluid. Fluid motion and losses dissipate that work as heat; cable tension transmits the resisting force to the aircraft.",
   },
   {
     name: "Controlled deceleration",
-    what: "Resistance builds smoothly as the cable pays out, and the aircraft slows to a stop.",
+    what: "The aircraft progressively slows. Cable payout and rotor movement slow with it and stop when the aircraft stops.",
     why: "Smooth, progressive force protects the airframe and crew. A sudden stop would be destructive.",
   },
 ];
@@ -68,7 +68,7 @@ const PARTS: Record<string, PartInfo> = {
   hydraulic: {
     id: "hydraulic",
     name: "Hydraulic energy absorber",
-    text: "A piston in a fluid-filled cylinder. As the cable pulls the piston, fluid is squeezed through a restriction, converting motion into heat.",
+    text: "A conceptual rotary hydraulic brake: the payout reel and rotor share a shaft. The fixed housing reacts the resisting torque into the ground; the rotor works against fluid, dissipating mechanical energy as heat. Click the equipment to reveal its schematic rotor and fixed casing. This is not a verified equipment-specific cutaway or a BAK-12 friction brake.",
   },
 };
 
@@ -98,7 +98,7 @@ function ArrestingPage() {
         <div className="min-w-0 space-y-3">
           <VizFrame
             title="Three-quarter view — arresting sequence"
-            caption="Tap the aircraft, cable or absorber to read what each one does."
+            caption="Click the arresting equipment to reveal its mechanism; click it again to restore the housing. Aircraft and cable explanations remain selectable."
           >
             <ArrestingViz
               machine={machine}

@@ -163,7 +163,7 @@ projection and precomputed face shading preserve the SVG/SSR architecture.
 General proportions reference the USAF F-16 fact sheet:
 https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104505/f-16-fighting-falcon/
 The geometry is an approximation, not dimensionally verified CAD. Aircraft,
-landing gear, hook contact, cable payout and hydraulic piston derive from the
+landing gear, hook contact, cable payout and hydraulic-brake rotor derive from the
 same stage state. Existing controls and other simulations are preserved.
 
 ## Simulator-focused interface
@@ -179,3 +179,25 @@ utilities and the visualization frame keep typography, spacing and surfaces
 consistent. No new routes or simulation-engine changes were introduced.
 Wide diagrams scroll horizontally on small screens rather than shrinking
 instrument and equipment labels below readable sizes.
+
+## Conceptual arresting mechanism
+
+ArrestingEquipment.tsx adds an in-place external/cutaway toggle to the existing
+arresting scene. It illustrates a rotary hydraulic absorber, not a BAK-12
+hydraulically actuated friction brake. No supplied reference images were
+available; housing and internal vane geometry are deliberately schematic.
+General rotary-hydraulic principles reference:
+https://scama.se/aircraft-arresting-systems/energy-absorbers/
+
+The two fixed cross-runway fairleads form a cable V as the hook advances.
+Each reel payout equals its cable-leg length increase. A constant illustrative
+reel radius links payout to rotation; top-tangent payout is clockwise and the
+far-side bottom-tangent payout is counterclockwise. The near reel and brake
+rotor use one angle and a schematic unfolded shaft connection. Fixed vanes
+remain stationary. Fluid circulation indicators derive from rotor displacement,
+not a separate clock, and stop with payout. Kinetic energy removed follows
+1 - (relative speed)^2. Aircraft deceleration is prescribed, not a solved
+rotary-brake torque/aircraft dynamics model. Cable elasticity, changing winding
+radius, thermal capacity, brake control and actual stopping performance are
+not modeled. No operational parameters are supplied. Existing pause, reset,
+phase selection and reduced-motion behavior are preserved.
