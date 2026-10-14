@@ -14,7 +14,7 @@ Four views across four routes:
 | `/` | Home dashboard — two large cards (arresting, firefighting) + two small (fuel, doors) |
 | `/arresting` | Aircraft Arresting System — 5-stage animated simulation |
 | `/firefighting` | Firefighting Water System — 5-stage animated simulation |
-| `/other-systems` | Jet Fuel Network + Hydraulic Doors — simpler introductory animations |
+| `/other-systems` | Interactive conceptual Jet Fuel Network + introductory Hydraulic Doors |
 
 ## Hard product constraints (never break these)
 
@@ -79,9 +79,25 @@ the route's `STAGES` / explanation constants.
   engagement, hydraulic energy absorption, controlled deceleration).
 - `FirefightingViz.tsx` — viewBox 760×420; 5 stages (normal, fire indication,
   pump, water movement, suppression) with pipe-flow particles.
-- `FuelNetworkViz.tsx` — viewBox 680×150; simple rAF-clock fuel flow dots.
+- `FuelNetworkViz.tsx` — viewBox 1020×420; interactive tank, centrifugal pump,
+  filter, valve, pressure gauges, flow meter and generic receiver. Controls start
+  or stop the pump, open or close the valve, change filter resistance and reset.
+  `src/lib/fuelModel.ts` supplies dimensionless steady-state pressure/flow values;
+  `useStageMachine` owns all flow and impeller animation. Keyboard-selectable
+  equipment explains mechanics and fluid principles. Small screens scroll the
+  diagram horizontally to preserve readable instruments.
 - `HydraulicDoorViz.tsx` — viewBox 520×260; 3.2s door-open animation.
-- The latter two are introductory overviews, not staged simulations.
+- The fuel network is an interactive steady-state teaching model; the door
+  visualization remains an introductory animation.
+
+Fuel model assumptions: constant tank level, filled pipes, an idealized
+centrifugal pump curve, series pressure losses proportional to flow squared,
+and a reference-pressure receiver. Values are dimensionless teaching indices,
+not operating settings. Valve and pump changes solve a new steady state
+immediately; gravity transfer, depletion, trapped pressure, surge, heat buildup
+and water separation are omitted. A blocked valve shows pressure without
+transfer; this does not prescribe an operating practice. General pump/head-loss
+principles reference the [DOE fluid-flow handbook](https://www.energy.gov/ehss/articles/doe-hdbk-10123-92).
 
 ### Routing
 

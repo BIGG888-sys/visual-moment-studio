@@ -31,13 +31,13 @@ function OtherSystems() {
         </Link>
         <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Other systems</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          Two short supplementary diagrams. Both are introductory overviews, not operational simulations.
+          Explore a conceptual fuel distribution network and a separate hydraulic-door demonstration.
         </p>
       </div>
 
       <section className="space-y-4">
         <h2 className="text-lg font-semibold">Jet fuel network</h2>
-        <VizFrame title="Conceptual fuel flow" caption="Select a stage to read what it does.">
+        <VizFrame title="Conceptual fuel distribution" caption="Start the pump, change the flow path, and select equipment to explore its function. On small screens, scroll the diagram horizontally.">
           <FuelNetworkViz />
         </VizFrame>
       </section>
